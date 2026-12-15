@@ -17,7 +17,7 @@ import { ISiteInfo, ISiteInfoSource } from "./ISiteInfoSource";
 	providedIn: "root",
 })
 export class PotaApiService implements ISpotSource, ISiteInfoSource {
-	private _apiEnv = environment.spotSources.get(DataSource.POTA);
+	private _apiEnv = environment.dataSources.get(DataSource.POTA);
 
 	private _lastFetchedSpotTime: number =
 		new Date("1970-01-01T00:00:00.000Z").getTime() / 1000;

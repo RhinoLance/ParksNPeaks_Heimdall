@@ -17,7 +17,7 @@ import { DataSource } from "src/environments/IEnvironment";
 export class SotaApiService implements ISpotSource {
 	private _numberOfSpotsToFetch = 30;
 
-	private _apiEnv = environment.spotSources.get(DataSource.SOTA);
+	private _apiEnv = environment.dataSources.get(DataSource.SOTA);
 	private _epochEndpoint = `${this._apiEnv.baseHref}spots/epoch/`;
 	private _spotsEndpoint =
 		`${this._apiEnv.baseHref}spots/` + `${this._numberOfSpotsToFetch}/all/all/`;

@@ -17,7 +17,7 @@ import { DataSource } from "src/environments/IEnvironment";
 	providedIn: "root",
 })
 export class WwffApiService implements ISpotSource {
-	private _apiEnv = environment.spotSources.get(DataSource.WWFF);
+	private _apiEnv = environment.dataSources.get(DataSource.WWFF);
 
 	private _lastFetchedSpotTime: number =
 		new Date("1970-01-01T00:00:00.000Z").getTime() / 1000;

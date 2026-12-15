@@ -14,7 +14,7 @@ export const environmentBase: IEnvironment = {
 	production: false,
 	heimdallHubUrl: "http://heimdall.conryclan.com/heimdallHub",
 
-	spotSources: new Map<DataSource, ISpotSourceArgs>([
+	dataSources: new Map<DataSource, ISpotSourceArgs>([
 		[
 			DataSource.WWFF,
 			{
@@ -42,8 +42,9 @@ export const environmentBase: IEnvironment = {
 		[
 			DataSource.ZLOTA,
 			{
-				//baseHref: "https://ontheair.nz/",
-				baseHref: "https://rhinoswtools.azurewebsites.net/ZLotaProxy?suffix=",
+				baseHref: "https://api.ontheair.nz/",
+				//baseHref: "https://localhost:44321/ZLotaProxy?suffix=",
+				//baseHref: "https://rhinoswtools.azurewebsites.net/ZLotaProxy?suffix=",
 				pollIntervalMinutes: 1,
 				siteFilter: "^(?:AU|NZ|ZL)",
 			},
@@ -51,12 +52,20 @@ export const environmentBase: IEnvironment = {
 		[
 			DataSource.PNP,
 			{
-				baseHref: "https://rhinoswtools.azurewebsites.net/PnPProxy?suffix=",
+				//baseHref:
+				//"https://rhinoswtools.azurewebsites.net/PnPProxy?suffix=",
+				baseHref: "https://parksnpeaks.org/api/",
 				pollIntervalMinutes: 1,
 				siteFilter: "^(?:VK|VL|VJ|VI|ZL|ZZ)",
 			},
 		],
 	]),
+	spotSources: [
+		DataSource.POTA,
+		DataSource.SOTA,
+		DataSource.WWFF,
+		DataSource.ZLOTA,
+	],
 	maxSpotAgeMinutes: 120,
 };
 

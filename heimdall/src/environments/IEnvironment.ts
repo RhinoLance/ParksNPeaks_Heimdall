@@ -5,7 +5,8 @@ export interface IEnvironment {
 
 	maxSpotAgeMinutes: number;
 
-	spotSources: Map<DataSource, ISpotSourceArgs>;
+	dataSources: Map<DataSource, ISpotSourceArgs>;
+	spotSources: DataSource[];
 }
 
 export interface ISpotSourceArgs {

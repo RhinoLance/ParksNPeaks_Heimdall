@@ -8,13 +8,6 @@ const overrides: Partial<IEnvironment> = {
 	spotSources: environmentBase.spotSources,
 };
 
-overrides.spotSources.set(DataSource.ZLOTA, {
-	//baseHref: "https://ontheair.nz/",
-	baseHref: "https://rhinoswtools.azurewebsites.net/ZLotaProxy?suffix=",
-	pollIntervalMinutes: 1,
-	siteFilter: "^(?:AU|NZ|ZL)",
-});
-
 export const environment: IEnvironment = {
 	...environmentBase,
 	...overrides,

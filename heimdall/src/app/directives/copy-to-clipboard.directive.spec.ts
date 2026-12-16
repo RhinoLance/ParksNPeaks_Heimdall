@@ -1,11 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA, Component, DebugElement } from "@angular/core";
 import { CopyToClipboardDirective } from "./copy-to-clipboard.directive";
-import {
-	ComponentFixture,
-	TestBed,
-	fakeAsync,
-	tick,
-} from "@angular/core/testing";
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
 import { AnimationBuilder } from "@angular/animations";
 
@@ -60,31 +55,28 @@ describe("CopyToClipboardDirective", async () => {
 		fixture.detectChanges(); // initial binding
 	});
 
-	it("should insert on hover", fakeAsync(() => {
+	it("should insert on hover", async () => {
 		testEl.triggerEventHandler("mouseenter", null);
-		tick(1);
-		fixture.detectChanges();
 
+		await new Promise((resolve) => setTimeout(resolve, 5));
 		const iconElement = fixture.debugElement.query(
 			By.css(".copy-to-clipboard-icon")
 		);
 		expect(iconElement).toBeTruthy();
-	}));
+	});
 
-	it("should copy to clipboard on click", fakeAsync(async () => {
+	it("should copy to clipboard on click", async () => {
 		vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
 
 		testEl.triggerEventHandler("mouseenter", null);
-		tick(1);
-		fixture.detectChanges();
 
+		await new Promise((resolve) => setTimeout(resolve, 5));
 		const iconElement = fixture.debugElement.query(
 			By.css(".copy-to-clipboard-icon")
 		);
 
 		iconElement.triggerEventHandler("click", null);
 
-		//If we get this far, assume the write to clipboard was successfull as we can't read the clipboard in test.
-		expect(true).toBeTruthy();
-	}));
+		expect(navigator.clipboard.writeText).toHaveBeenCalledWith("gogo");
+	});
 });

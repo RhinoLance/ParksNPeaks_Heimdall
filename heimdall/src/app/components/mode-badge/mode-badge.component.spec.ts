@@ -29,7 +29,7 @@ describe("ModeBadgeComponent", () => {
 		fixture.detectChanges();
 
 		// Act
-		component.mode = SpotMode.SSB;
+		fixture.componentRef.setInput("mode", SpotMode.SSB);
 		fixture.detectChanges();
 
 		// Assert

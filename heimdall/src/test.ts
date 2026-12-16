@@ -1,4 +1,5 @@
 import "zone.js/testing";
+import "./app/extensions/Map";
 
 class ResizeObserverMock implements ResizeObserver {
 	observe(): void {}

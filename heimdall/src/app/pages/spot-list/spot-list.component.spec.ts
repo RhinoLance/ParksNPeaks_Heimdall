@@ -4,6 +4,7 @@ import { SpotListComponent } from "./spot-list.component";
 import { PnPApiService } from "../../services/PnPApiService";
 import { Observable, Subject } from "rxjs";
 import { Spot } from "../../models/Spot";
+import { AppRouter } from "../../services/AppRountingService";
 
 describe("SpotListComponent", () => {
 	let component: SpotListComponent;
@@ -26,6 +27,7 @@ describe("SpotListComponent", () => {
 			providers: [
 				SpotListComponent,
 				{ provide: PnPApiService, useClass: MockPnpClientService },
+				{ provide: AppRouter, useValue: { navigate: vi.fn() } },
 			],
 		}).compileComponents();
 	});

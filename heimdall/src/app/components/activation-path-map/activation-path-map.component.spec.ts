@@ -15,6 +15,9 @@ describe("ActivationPathMapComponent", () => {
 		component = fixture.componentInstance;
 		component.latLngStart = new LatLng(0, 0);
 		component.latLngEnd = new LatLng(0, 0);
-		fixture.detectChanges();
+	});
+
+	it("should create", () => {
+		expect(component).toBeTruthy();
 	});
 });

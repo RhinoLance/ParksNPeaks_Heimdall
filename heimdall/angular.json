@@ -97,7 +97,7 @@
 							"optimization": false,
 							"extractLicenses": false,
 							"assets": ["src/favicon.ico", "src/assets"],
-							"polyfills": "src/polyfills.ts"
+							"polyfills": ["zone.js"]
 						}
 					},
 					"defaultConfiguration": "production"

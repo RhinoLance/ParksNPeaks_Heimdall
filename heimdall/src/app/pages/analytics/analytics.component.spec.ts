@@ -23,6 +23,9 @@ describe("AnalyticsComponent", () => {
 		});
 		fixture = TestBed.createComponent(AnalyticsComponent);
 		component = fixture.componentInstance;
-		fixture.detectChanges();
+	});
+
+	it("should create", () => {
+		expect(component).toBeTruthy();
 	});
 });

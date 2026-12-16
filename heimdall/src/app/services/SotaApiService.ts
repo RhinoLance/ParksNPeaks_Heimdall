@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ISpotSource } from "./ISpotSource";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { parseSpotMode } from "../models/SpotMode";
 import { CancellationToken } from "../models/CancellationToken";
 import { Spot } from "../models/Spot";
@@ -9,7 +9,7 @@ import { FetchService } from "./FetchService";
 import { Callsign } from "../models/Callsign";
 import { ActivationAward } from "../models/ActivationAward";
 import { AwardScheme } from "../models/AwardScheme";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 
 @Injectable({
 	providedIn: "root",

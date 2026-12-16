@@ -1,14 +1,20 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
-import { RaysDirective } from "src/app/directives/rays.directive";
-import { ActivationVisibility } from "src/app/models/Activation";
-import { DataService } from "src/app/services/DataService";
+import {
+	Component,
+	OnDestroy,
+	OnInit,
+	ChangeDetectionStrategy,
+} from "@angular/core";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
+import { RaysDirective } from "../../directives/rays.directive";
+import { ActivationVisibility } from "../../models/Activation";
+import { DataService } from "../../services/DataService";
 import { ReplaySubject, takeUntil } from "rxjs";
 
 @Component({
 	selector: "pph-splash",
 	templateUrl: "./splash.component.html",
 	styleUrls: ["./splash.component.scss"],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [RaysDirective],
 })
 export class SplashComponent implements OnInit, OnDestroy {

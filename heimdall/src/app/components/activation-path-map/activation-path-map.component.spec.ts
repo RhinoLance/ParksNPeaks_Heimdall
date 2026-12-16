@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ActivationPathMapComponent } from "./activation-path-map.component";
-import { LatLng } from "src/app/models/LatLng";
+import { LatLng } from "../../models/LatLng";
 
 describe("ActivationPathMapComponent", () => {
 	let component: ActivationPathMapComponent;

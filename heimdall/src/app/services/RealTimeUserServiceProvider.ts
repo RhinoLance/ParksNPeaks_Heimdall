@@ -1,8 +1,8 @@
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { RealTimeUserService } from "./RealTimeUserService";
 import { RealTimeUserServiceMock } from "./RealTimeUserServiceMock";
 import { RealTimeUserServiceSignalR } from "./RealTimeUserServiceSignalR";
-import { EnvironmentName } from "src/environments/IEnvironment";
+import { EnvironmentName } from "../../environments/IEnvironment";
 
 export const provideRealTimeUserService = () => {
 	return {

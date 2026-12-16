@@ -5,22 +5,14 @@ import {
 	Input,
 	OnInit,
 	ViewChild,
+	ChangeDetectionStrategy,
 } from "@angular/core";
-import { LatLng } from "src/app/models/LatLng";
-import {
-	greatCircle,
-	distance,
-	along,
-	length,
-	multiLineString,
-	lineString,
-	flatten,
-	feature,
-} from "@turf/turf";
+import { LatLng } from "../../models/LatLng";
+import { greatCircle, distance, along } from "@turf/turf";
 import {
 	MapLibreBuilder,
 	defaultGlyfFonts,
-} from "src/app/models/MapLibreBuilder";
+} from "../../models/MapLibreBuilder";
 import { LngLatBounds } from "maplibre-gl";
 import { FeatureCollection, LineString, Point } from "geojson";
 
@@ -31,6 +23,7 @@ import { FeatureCollection, LineString, Point } from "geojson";
 		"./activation-path-map.component.scss",
 		//"../../../../node_modules/maplibre-gl/dist/maplibre-gl.css",
 	],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 })
 export class ActivationPathMapComponent implements OnInit, AfterViewInit {

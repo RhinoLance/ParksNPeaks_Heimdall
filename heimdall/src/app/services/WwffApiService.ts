@@ -5,13 +5,13 @@ import { Observable } from "rxjs";
 import { map, mergeMap } from "rxjs/operators";
 import { FetchService } from "./FetchService";
 
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { CancellationToken } from "../models/CancellationToken";
 import { parseSpotMode } from "../models/SpotMode";
 import { Callsign } from "../models/Callsign";
 import { ActivationAward } from "../models/ActivationAward";
 import { AwardScheme } from "../models/AwardScheme";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 
 @Injectable({
 	providedIn: "root",

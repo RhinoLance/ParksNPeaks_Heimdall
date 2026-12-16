@@ -72,7 +72,7 @@ describe("CopyToClipboardDirective", async () => {
 	}));
 
 	it("should copy to clipboard on click", fakeAsync(async () => {
-		spyOn(navigator.clipboard, "writeText").and.returnValue(Promise.resolve());
+		vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
 
 		testEl.triggerEventHandler("mouseenter", null);
 		tick(1);

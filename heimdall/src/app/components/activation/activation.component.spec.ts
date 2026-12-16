@@ -7,18 +7,18 @@ import {
 } from "@angular/core/testing";
 
 import { ActivationComponent, ElapsedTimeState } from "./activation.component";
-import { Spot } from "src/app/models/Spot";
-import { Activation, ActivationVisibility } from "src/app/models/Activation";
+import { Spot } from "../../models/Spot";
+import { Activation, ActivationVisibility } from "../../models/Activation";
 import { TimeagoModule } from "ngx-timeago";
 import { importProvidersFrom } from "@angular/core";
-import { SpotMode } from "src/app/models/SpotMode";
+import { SpotMode } from "../../models/SpotMode";
 import { provideAnimations } from "@angular/platform-browser/animations";
 import { RespotComponent } from "../respot/respot.component";
 import { ReplaySubject } from "rxjs";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
 import { Router } from "@angular/router";
-import { DataService } from "src/app/services/DataService";
-import { Callsign } from "src/app/models/Callsign";
+import { DataService } from "../../services/DataService";
+import { Callsign } from "../../models/Callsign";
 
 describe("ActivationComponent", () => {
 	let component: ActivationComponent;
@@ -64,9 +64,11 @@ describe("ActivationComponent", () => {
 			router.initialNavigation();
 
 			let result: RoutePath = RoutePath.Root;
-			spyOn(AppRouterMock, "navigate").and.callFake((route: RoutePath) => {
-				result = route;
-			});
+			vi.spyOn(AppRouterMock, "navigate").mockImplementation(
+				(route: RoutePath) => {
+					result = route;
+				}
+			);
 
 			// Act
 			component.openSettings();
@@ -347,7 +349,7 @@ describe("ActivationComponent", () => {
 				component.hideRespot();
 
 				// Assert
-				expect(component.viewState.respotIsVisible).toBeFalse();
+				expect(component.viewState.respotIsVisible).toBe(false);
 			});
 		});
 
@@ -359,10 +361,12 @@ describe("ActivationComponent", () => {
 				activation = new Activation(new Spot());
 				component.activation = activation;
 
-				spyOn(navigator.clipboard, "writeText").and.callFake((text: string) => {
-					clipboardVal = text;
-					return Promise.resolve();
-				});
+				vi.spyOn(navigator.clipboard, "writeText").mockImplementation(
+					(text: string) => {
+						clipboardVal = text;
+						return Promise.resolve();
+					}
+				);
 			});
 
 			it("should write value", () => {
@@ -480,7 +484,7 @@ describe("ActivationComponent", () => {
 			fixture.detectChanges();
 
 			// Assert
-			expect(component.viewState.respotSuccess).toBeTrue();
+			expect(component.viewState.respotSuccess).toBe(true);
 
 			// Act
 			tick(2500);

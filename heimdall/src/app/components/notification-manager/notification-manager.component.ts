@@ -1,10 +1,14 @@
 import { ChangeContext, NgxSliderModule } from "@angular-slider/ngx-slider";
-import { CUSTOM_ELEMENTS_SCHEMA, Component } from "@angular/core";
+import {
+	CUSTOM_ELEMENTS_SCHEMA,
+	Component,
+	ChangeDetectionStrategy,
+} from "@angular/core";
 import { NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
 import {
 	AlertSound,
 	NotificationService,
-} from "src/app/services/NotificationService";
+} from "../../services/NotificationService";
 
 @Component({
 	selector: "pph-notification-manager",
@@ -12,6 +16,7 @@ import {
 	templateUrl: "./notification-manager.component.html",
 	styleUrl: "./notification-manager.component.scss",
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class NotificationManagerComponent {

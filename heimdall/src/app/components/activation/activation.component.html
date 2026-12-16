@@ -11,12 +11,14 @@
 							class="activation-list-images align-top"
 							[style.--award-count]="activation.awardCount"
 						>
+							@for (award of viewState.awardList; track award; let cI = $index)
+							{
 							<div
-								*ngFor="let award of viewState.awardList; index as cI"
 								href="#"
 								[ngClass]="'award-' + award.name"
 								class="award-icon"
 							></div>
+							}
 						</div>
 						<div class="activation-primary-details">
 							<div class="h5 text-muted callsign">
@@ -54,10 +56,8 @@
 							>
 								{{ activation.siteName }}
 							</li>
-							<li
-								*ngFor="let site of viewState.awardList; index as cI"
-								class="site-id"
-							>
+							@for (site of viewState.awardList; track site; let cI = $index) {
+							<li class="site-id">
 								<span
 									[pphCopyToClipboard]="site.scheme.siteId"
 									(copied)="onClipboardCopy($event)"
@@ -65,6 +65,7 @@
 									{{ site.name }}: {{ site.scheme.siteId }}
 								</span>
 							</li>
+							}
 							<li
 								style="margin-top: 5px"
 								class="time-ago"
@@ -98,10 +99,8 @@
 				</div>
 			</div>
 			<div class="col-sm-12 col-md-auto">
-				<div
-					*ngIf="viewState.mapStart && viewState.mapEnd"
-					class="map-container"
-				>
+				@if (viewState.mapStart && viewState.mapEnd) {
+				<div class="map-container">
 					<pph-activation-path-map
 						[latLngStart]="viewState.mapStart"
 						[latLngEnd]="viewState.mapEnd"
@@ -109,6 +108,7 @@
 					>
 					</pph-activation-path-map>
 				</div>
+				}
 			</div>
 		</div>
 

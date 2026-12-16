@@ -1,7 +1,7 @@
 import { Observable, Subject, timer } from "rxjs";
 import { Activation } from "./Activation";
 import { Spot } from "./Spot";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 
 const PURGE_INTERVAL_MINUTES = 5;
 

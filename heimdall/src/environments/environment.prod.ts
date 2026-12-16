@@ -1,5 +1,5 @@
 import { environmentBase } from "./environmentBase";
-import { IEnvironment, EnvironmentName, DataSource } from "./IEnvironment";
+import { IEnvironment, EnvironmentName } from "./IEnvironment";
 
 const overrides: Partial<IEnvironment> = {
 	name: EnvironmentName.Prod,

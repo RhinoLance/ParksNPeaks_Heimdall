@@ -2,8 +2,8 @@ import { TestBed } from "@angular/core/testing";
 import { RouterTestingModule } from "@angular/router/testing";
 import { MainComponent } from "./main.component";
 import { BehaviorSubject, Subject } from "rxjs";
-import { HubUser } from "src/app/services/HeimdallSignalRService";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
+import { HubUser } from "../../services/HeimdallSignalRService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
 
 const rtsMock = {
 	currentClientCount: new BehaviorSubject<number>(1),

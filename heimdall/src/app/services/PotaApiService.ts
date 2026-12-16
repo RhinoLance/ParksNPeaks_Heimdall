@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { FetchService } from "./FetchService";
 import { PotaPark } from "../models/PotaPark";
 import { ISpotSource } from "./ISpotSource";
@@ -10,7 +10,7 @@ import { parseSpotMode } from "../models/SpotMode";
 import { Callsign } from "../models/Callsign";
 import { ActivationAward } from "../models/ActivationAward";
 import { AwardScheme } from "../models/AwardScheme";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 import { ISiteInfo, ISiteInfoSource } from "./ISiteInfoSource";
 
 @Injectable({

@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { PnPSpot } from "../models/PnPSpot";
 import { Spot } from "../models/Spot";
 import { Observable, map, mergeMap, of, throwError } from "rxjs";
@@ -14,7 +14,7 @@ import { PnPCallsign } from "../models/PnPCallsign";
 import { CallsignDetailsConvertor } from "../models/CallsignDetailsConvertor";
 import { pnpResponseToJSON, throwOnPnpResponseError } from "./PnPApiOperators";
 import { ISpotSource, PostResponse } from "./ISpotSource";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 
 @Injectable({
 	providedIn: "root",

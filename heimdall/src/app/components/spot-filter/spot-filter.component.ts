@@ -1,21 +1,31 @@
-import { AfterViewInit, Component, ViewChild } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import {
+	AfterViewInit,
+	Component,
+	ViewChild,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
+} from "@angular/core";
+
 import { NgbDropdown, NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
-import { SpotMode } from "src/app/models/SpotMode";
+import { SpotMode } from "../../models/SpotMode";
 import { ModeBadgeComponent } from "../mode-badge/mode-badge.component";
 import { FormsModule } from "@angular/forms";
-import { AwardScheme, awardSchemeToName } from "src/app/models/AwardScheme";
-import { Band } from "src/app/models/Band";
-import { SpotFilterService } from "src/app/services/SpotFilterService";
+import { AwardScheme, awardSchemeToName } from "../../models/AwardScheme";
+import { Band } from "../../models/Band";
+import { SpotFilterService } from "../../services/SpotFilterService";
 
 @Component({
 	selector: "pph-spot-filter",
-	imports: [CommonModule, FormsModule, NgbDropdownModule, ModeBadgeComponent],
+	imports: [FormsModule, NgbDropdownModule, ModeBadgeComponent],
 	templateUrl: "./spot-filter.component.html",
 	styleUrls: ["./spot-filter.component.scss"],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 })
 export class SpotFilterComponent implements AfterViewInit {
+	private readonly _changeDetector = inject(ChangeDetectorRef);
+
 	@ViewChild("modeDrop") private modeDrop: NgbDropdown;
 	@ViewChild("bandDrop") private bandDrop: NgbDropdown;
 	@ViewChild("awardSchemeDrop") private schemeDrop: NgbDropdown;
@@ -105,6 +115,7 @@ export class SpotFilterComponent implements AfterViewInit {
 
 		this._spotFilterSvc.filterUpdated.subscribe((_) => {
 			this.loadFilters();
+			this._changeDetector.markForCheck();
 		});
 	}
 

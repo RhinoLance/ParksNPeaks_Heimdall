@@ -20,7 +20,7 @@ describe("Guid", () => {
 				}
 
 				// Assert
-				expect(threwError).toBeTrue();
+				expect(threwError).toBe(true);
 			});
 		});
 	});
@@ -35,7 +35,7 @@ describe("Guid", () => {
 			const isEqual = Guid1.equals(Guid2.toString());
 
 			// Assert
-			expect(isEqual).toBeTrue();
+			expect(isEqual).toBe(true);
 		});
 
 		it("It should not be equal", () => {
@@ -47,7 +47,7 @@ describe("Guid", () => {
 			const isEqual = Guid1.equals(Guid2.toString());
 
 			// Assert
-			expect(isEqual).toBeFalse();
+			expect(isEqual).toBe(false);
 		});
 	});
 
@@ -60,7 +60,7 @@ describe("Guid", () => {
 			const result = guid1.isEmpty();
 
 			// Assert
-			expect(result).toBeFalse();
+			expect(result).toBe(false);
 		});
 
 		it("It should be empty", () => {
@@ -71,7 +71,7 @@ describe("Guid", () => {
 			const result = guid1.isEmpty();
 
 			// Assert
-			expect(result).toBeTrue();
+			expect(result).toBe(true);
 		});
 	});
 
@@ -112,7 +112,7 @@ describe("Guid", () => {
 			const result = Guid.isGuid(guid1);
 
 			// Assert
-			expect(result).toBeTrue();
+			expect(result).toBe(true);
 		});
 
 		it("Guid string should be a guid", () => {
@@ -123,7 +123,7 @@ describe("Guid", () => {
 			const result = Guid.isGuid(stringGuid);
 
 			// Assert
-			expect(result).toBeTrue();
+			expect(result).toBe(true);
 		});
 	});
 
@@ -167,7 +167,7 @@ describe("Guid", () => {
 			const result = regex.test(raw);
 
 			// Assert
-			expect(result).toBeTrue();
+			expect(result).toBe(true);
 		});
 	});
 });

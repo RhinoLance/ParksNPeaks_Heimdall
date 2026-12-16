@@ -7,7 +7,7 @@ import {
 import { NAVIGATOR, WINDOW } from "@ng-web-apis/common";
 import { retryBackoff } from "backoff-rxjs";
 import { BehaviorSubject, Subject, finalize, from, timer } from "rxjs";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { LatLng } from "../models/LatLng";
 
 @Injectable({

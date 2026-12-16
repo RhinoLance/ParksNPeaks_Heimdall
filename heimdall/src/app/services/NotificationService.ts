@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { StorageService } from "./StorageService";
 import { Player } from "morse-player";
-import { TPlayerOptions } from "morse-player/lib/libs/player";
 
 @Injectable({
 	providedIn: "root",
@@ -196,4 +195,14 @@ export interface IMediaPlayer {
 	play(source: string): void;
 	stop(): void;
 	setVolume(volume: number): void;
+}
+
+interface TPlayerOptions {
+	volume: number;
+	gain: number;
+	freq: number;
+	q: number;
+	wpm: number;
+	eff: number;
+	color: string;
 }

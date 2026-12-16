@@ -1,4 +1,3 @@
-import { CommonModule } from "@angular/common";
 import {
 	CUSTOM_ELEMENTS_SCHEMA,
 	Component,
@@ -6,18 +5,22 @@ import {
 	Input,
 	OnInit,
 	ViewChild,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Subscription, mergeMap, timer } from "rxjs";
-import { CallsignDetails } from "src/app/models/CallsignDetails";
-import { DataService } from "src/app/services/DataService";
+import { CallsignDetails } from "../../models/CallsignDetails";
+import { DataService } from "../../services/DataService";
 
 @Component({
 	selector: "pph-callsign-name",
 	templateUrl: "./callsign-name.component.html",
 	styleUrls: ["./callsign-name.component.scss"],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
-	imports: [CommonModule, FormsModule],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [FormsModule],
 })
 export class CallsignNameComponent implements OnInit {
 	@Input() public callsign: string = "";
@@ -35,6 +38,7 @@ export class CallsignNameComponent implements OnInit {
 	};
 
 	private _submitSub: Subscription | undefined;
+	private readonly _changeDetector = inject(ChangeDetectorRef);
 
 	public constructor(private _dataSvc: DataService) {
 		this.viewState.canEdit = this._dataSvc.canUpdateCallsignDetails;
@@ -97,6 +101,7 @@ export class CallsignNameComponent implements OnInit {
 		this._dataSvc.getUserDetails(this.callsign).subscribe((v) => {
 			this.viewState.callsignDetails.name =
 				v == undefined || v.name == "" ? "Unknown" : v.name;
+			this._changeDetector.markForCheck();
 		});
 	}
 }

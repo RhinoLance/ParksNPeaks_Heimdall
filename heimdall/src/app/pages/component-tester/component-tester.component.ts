@@ -1,11 +1,12 @@
-import { Component } from "@angular/core";
-import { ActivationPathMapComponent } from "src/app/components/activation-path-map/activation-path-map.component";
-import { LatLng } from "src/app/models/LatLng";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { ActivationPathMapComponent } from "../../components/activation-path-map/activation-path-map.component";
+import { LatLng } from "../../models/LatLng";
 
 @Component({
 	selector: "pph-component-tester",
 	templateUrl: "./component-tester.component.html",
 	styleUrls: ["./component-tester.component.scss"],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [ActivationPathMapComponent],
 })
 export class ComponentTesterComponent {

@@ -9,11 +9,11 @@ import { Site } from "../models/Site";
 import { PotaApiService } from "./PotaApiService";
 import { CallsignDetails } from "../models/CallsignDetails";
 import { WwffApiService } from "./WwffApiService";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { SotaApiService } from "./SotaApiService";
 import { ISpotSource, PostResponse } from "./ISpotSource";
 import { ZLotaApiService } from "./ZLotaApiService";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 import { FetchService } from "./FetchService";
 
 @Injectable({

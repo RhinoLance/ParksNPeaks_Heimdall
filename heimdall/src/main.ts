@@ -4,6 +4,7 @@ import {
 	APP_INITIALIZER,
 	enableProdMode,
 	importProvidersFrom,
+	provideZoneChangeDetection,
 } from "@angular/core";
 
 import { environment } from "./environments/environment";
@@ -14,7 +15,7 @@ import { TimeagoModule } from "ngx-timeago";
 import { provideRouter } from "@angular/router";
 import { routes } from "./app/app-routing";
 import { provideOAuthClient } from "angular-oauth2-oidc";
-import { provideHttpClient } from "@angular/common/http";
+import { provideHttpClient, withXhr } from "@angular/common/http";
 import { RealTimeUserService } from "./app/services/RealTimeUserService";
 import { AppBootstrapService } from "./app/services/AppBootstrapService";
 import { provideRealTimeUserService } from "./app/services/RealTimeUserServiceProvider";
@@ -25,8 +26,9 @@ if (environment.production) {
 
 bootstrapApplication(MainComponent, {
 	providers: [
+		provideZoneChangeDetection(),
 		importProvidersFrom(BrowserModule, TimeagoModule.forRoot()),
-		provideHttpClient(),
+		provideHttpClient(withXhr()),
 		provideOAuthClient(),
 		provideAnimations(),
 		provideRouter(routes),

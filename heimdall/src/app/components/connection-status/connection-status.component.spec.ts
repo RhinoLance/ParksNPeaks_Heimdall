@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ConnectionStatusComponent } from "./connection-status.component";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
 import { BehaviorSubject } from "rxjs";
 
 describe("ConnectionStatusComponent", () => {

@@ -1,10 +1,11 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 import { SpotMode } from "../../models/SpotMode";
 
 @Component({
 	selector: "pph-mode-badge",
 	templateUrl: "./mode-badge.component.html",
 	styleUrls: ["./mode-badge.component.scss"],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 })
 export class ModeBadgeComponent {

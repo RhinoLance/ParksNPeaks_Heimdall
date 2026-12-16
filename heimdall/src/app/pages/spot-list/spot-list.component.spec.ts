@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { SpotListComponent } from "./spot-list.component";
-import { PnPApiService } from "src/app/services/PnPApiService";
+import { PnPApiService } from "../../services/PnPApiService";
 import { Observable, Subject } from "rxjs";
-import { Spot } from "src/app/models/Spot";
+import { Spot } from "../../models/Spot";
 
 describe("SpotListComponent", () => {
 	let component: SpotListComponent;

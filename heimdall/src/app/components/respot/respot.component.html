@@ -10,12 +10,13 @@
 	</pph-mode-badge>
 
 	<div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+		@for (mode of viewModel.modeList; track mode) {
 		<pph-mode-badge
-			*ngFor="let mode of viewModel.modeList"
 			[mode]="mode"
 			ngbDropdownItem
 			(click)="viewModel.spot.mode = mode"
 		></pph-mode-badge>
+		}
 	</div>
 </div>
 

@@ -25,7 +25,7 @@ describe("GeoUtilities", () => {
 			const plus = result.lat + 0.01;
 			const either = lat <= minus || lat <= plus;
 
-			expect(either).toBeTrue();
+			expect(either).toBe(true);
 		});
 
 		it("lng should be within 0.001", () => {
@@ -34,7 +34,7 @@ describe("GeoUtilities", () => {
 			const plus = result.lat + 0.01;
 			const either = lng <= minus || lng <= plus;
 
-			expect(either).toBeTrue();
+			expect(either).toBe(true);
 		});
 	});
 });

@@ -1,9 +1,9 @@
 import { TestBed } from "@angular/core/testing";
 
 import { CallsignNameComponent } from "./callsign-name.component";
-import { CallsignDetails } from "src/app/models/CallsignDetails";
+import { CallsignDetails } from "../../models/CallsignDetails";
 import { of } from "rxjs";
-import { DataService } from "src/app/services/DataService";
+import { DataService } from "../../services/DataService";
 
 describe("CallsignNameComponent", () => {
 	beforeEach(() => {

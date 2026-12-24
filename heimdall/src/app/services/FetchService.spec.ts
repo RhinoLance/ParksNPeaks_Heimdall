@@ -5,7 +5,9 @@ import { CancellationToken } from "../models/CancellationToken";
 describe("FetchService", () => {
 	it("getJsonPromise", async () => {
 		// Arrange
-		type T = { test: number };
+		type T = {
+			test: number;
+		};
 
 		const response = { test: 100 };
 
@@ -27,7 +29,9 @@ describe("FetchService", () => {
 
 	it("getJsonPromise catches error", async () => {
 		// Arrange
-		type T = { test: number };
+		type T = {
+			test: number;
+		};
 
 		const response = Error("test error");
 
@@ -52,9 +56,11 @@ describe("FetchService", () => {
 		expect(error).toEqual("Caught: Error: test error");
 	});
 
-	it("getJson", (done) => {
+	it("getJson", async () => {
 		// Arrange
-		type T = { test: number };
+		type T = {
+			test: number;
+		};
 
 		const response = { test: 100 };
 
@@ -68,13 +74,14 @@ describe("FetchService", () => {
 		fetchSvc.getJson<T>("test", {}).subscribe((result) => {
 			// Assert
 			expect(result.test).toBe(100);
-			done();
 		});
 	});
 
-	it("getJson extracts Json", (done) => {
+	it("getJson extracts Json", async () => {
 		// Arrange
-		type T = { test: number };
+		type T = {
+			test: number;
+		};
 
 		const response = { test: 100 };
 
@@ -98,11 +105,10 @@ describe("FetchService", () => {
 		fetchSvc.getJson<T>("test", {}).subscribe((result) => {
 			// Assert
 			expect(result.test).toBe(100);
-			done();
 		});
 	});
 
-	it("pollJson", (done) => {
+	it("pollJson", async () => {
 		// Arrange
 		let obsValue = 1;
 		const response = () => {
@@ -126,7 +132,6 @@ describe("FetchService", () => {
 			complete: () => {
 				// Assert
 				expect(output).toBe(6);
-				done();
 			},
 		});
 	});
@@ -176,11 +181,10 @@ describe("FetchService", () => {
 				timer: () => obsLoop,
 			};
 
-			spyOn(fetchDeps, "fromFetch").and.returnValues(
-				of(1),
-				throwError(() => "Whoops!"),
-				of(2)
-			);
+			vi.spyOn(fetchDeps, "fromFetch")
+				.mockReturnValueOnce(of(1))
+				.mockReturnValueOnce(throwError(() => "Whoops!"))
+				.mockReturnValueOnce(of(2));
 
 			const fetchSvc = new FetchService(fetchDeps);
 
@@ -199,7 +203,7 @@ describe("FetchService", () => {
 			});
 
 			// Assert
-			expect(error).toBeFalse();
+			expect(error).toBe(false);
 			expect(output).toBe(3);
 		});
 	});

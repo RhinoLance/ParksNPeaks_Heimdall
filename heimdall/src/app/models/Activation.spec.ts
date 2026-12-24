@@ -494,18 +494,19 @@ describe("Activation", () => {
 			spotList.slice(1).map((v) => activation.addSpot(v));
 
 			// Assert
-			expect(activation.getLatestSpot().type)
-				.withContext("latest Spot")
-				.toBe(spotParamList[spotParamList.length - 1].spotType);
+			expect(activation.getLatestSpot().type, "latest Spot").toBe(
+				spotParamList[spotParamList.length - 1].spotType
+			);
 
 			activation.getSupersededSpots().map((v, i) => {
 				const expectedType = spotParamList.find(
 					(spl) => v.id == spl.id
 				)!.spotType;
 
-				expect(v.type)
-					.withContext(`index: ${i}, freq: ${v.frequency}, mode: ${v.mode}`)
-					.toBe(expectedType);
+				expect(
+					v.type,
+					`index: ${i}, freq: ${v.frequency}, mode: ${v.mode}`
+				).toBe(expectedType);
 			});
 		});
 
@@ -586,18 +587,19 @@ describe("Activation", () => {
 			order.slice(1).map((v) => activation.addSpot(spotList[v]));
 
 			// Assert
-			expect(activation.getLatestSpot().type)
-				.withContext("latest Spot")
-				.toBe(spotParamList[spotParamList.length - 1].spotType);
+			expect(activation.getLatestSpot().type, "latest Spot").toBe(
+				spotParamList[spotParamList.length - 1].spotType
+			);
 
 			activation.getSupersededSpots().map((v, i) => {
 				const expectedType = spotParamList.find(
 					(spl) => v.id == spl.id
 				)!.spotType;
 
-				expect(v.type)
-					.withContext(`index: ${i}, freq: ${v.frequency}, mode: ${v.mode}`)
-					.toBe(expectedType);
+				expect(
+					v.type,
+					`index: ${i}, freq: ${v.frequency}, mode: ${v.mode}`
+				).toBe(expectedType);
 			});
 		});
 

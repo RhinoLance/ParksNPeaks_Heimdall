@@ -1,14 +1,23 @@
-import { Component, OnInit } from "@angular/core";
+import {
+	Component,
+	OnInit,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
 
 @Component({
 	selector: "pph-connection-status",
 	imports: [CommonModule],
 	templateUrl: "./connection-status.component.html",
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	styleUrls: ["./connection-status.component.scss"],
 })
 export class ConnectionStatusComponent implements OnInit {
+	private readonly _changeDetector = inject(ChangeDetectorRef);
+
 	public viewState: ViewState = {
 		count: 0,
 		isOnline: false,
@@ -20,12 +29,14 @@ export class ConnectionStatusComponent implements OnInit {
 	public ngOnInit() {
 		this._realTimeUserSvc.currentClientCount.subscribe((count: number) => {
 			this.viewState.count = count;
+			this._changeDetector.markForCheck();
 		});
 
 		this._realTimeUserSvc.connectionStateChanged.subscribe(
 			(isConnected: boolean) => {
 				this.viewState.isOnline = isConnected;
 				this.setOnlineStateMessage(isConnected);
+				this._changeDetector.markForCheck();
 			}
 		);
 	}

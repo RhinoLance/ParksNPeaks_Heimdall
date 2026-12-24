@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { PnPSpot } from "../models/PnPSpot";
 import { Spot } from "../models/Spot";
 import { Observable, map, mergeMap, of, throwError } from "rxjs";
@@ -14,7 +14,7 @@ import { PnPCallsign } from "../models/PnPCallsign";
 import { CallsignDetailsConvertor } from "../models/CallsignDetailsConvertor";
 import { pnpResponseToJSON, throwOnPnpResponseError } from "./PnPApiOperators";
 import { ISpotSource, PostResponse } from "./ISpotSource";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 
 @Injectable({
 	providedIn: "root",
@@ -30,7 +30,7 @@ export class PnPApiService implements ISpotSource {
 		return this._hasUserId;
 	}
 
-	private _apiEnv = environment.spotSources.get(DataSource.PNP);
+	private _apiEnv = environment.dataSources.get(DataSource.PNP);
 
 	private _pnpSubscription = {
 		latestSpot: new Date("1970-01-01T00:00:00.000Z"),
@@ -123,7 +123,7 @@ export class PnPApiService implements ISpotSource {
 	): Observable<CallsignDetails | undefined> {
 		return this.getJson<(PnPCallsign | boolean)[]>(`CALLSIGN/${callsign}`).pipe(
 			map((v) => {
-				return v[0] == false
+				return v[0] === undefined
 					? undefined
 					: CallsignDetailsConvertor.fromPnPCallsign(v[0] as PnPCallsign);
 			})

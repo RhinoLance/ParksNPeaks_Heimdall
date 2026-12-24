@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { AnalyticsComponent } from "./analytics.component";
 import { BehaviorSubject, Subject } from "rxjs";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
-import { HubUser } from "src/app/services/HeimdallSignalRService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
+import { HubUser } from "../../services/HeimdallSignalRService";
 
 describe("AnalyticsComponent", () => {
 	let component: AnalyticsComponent;
@@ -23,6 +23,9 @@ describe("AnalyticsComponent", () => {
 		});
 		fixture = TestBed.createComponent(AnalyticsComponent);
 		component = fixture.componentInstance;
-		fixture.detectChanges();
+	});
+
+	it("should create", () => {
+		expect(component).toBeTruthy();
 	});
 });

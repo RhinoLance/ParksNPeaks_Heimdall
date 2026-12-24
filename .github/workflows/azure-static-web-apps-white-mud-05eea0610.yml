@@ -38,7 +38,7 @@ jobs:
           echo github event_action \=\> _${{ github.event.action }}_
 
       - name: checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           submodules: true
 
@@ -63,6 +63,7 @@ jobs:
         run: cp staticwebapp.config.json dist/heimdall
 
       - name: Deploy
+        if: env.BRANCH_NAME != 'ci-test'
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:

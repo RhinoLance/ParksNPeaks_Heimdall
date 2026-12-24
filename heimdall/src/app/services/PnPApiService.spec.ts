@@ -25,7 +25,7 @@ describe("PnPHttpClientService", () => {
 		it("shouild get a park", async () => {
 			// Arrange
 			const fetch = new FetchService(new FetchServiceDeps());
-			spyOn(fetch, "getJsonPromise").and.returnValues(
+			vi.spyOn(fetch, "getJsonPromise").mockReturnValueOnce(
 				Promise.resolve(new PnPPark())
 			);
 
@@ -41,7 +41,7 @@ describe("PnPHttpClientService", () => {
 		it("shouild get a summit", async () => {
 			// Arrange
 			const fetch = new FetchService(new FetchServiceDeps());
-			spyOn(fetch, "getJsonPromise").and.returnValues(
+			vi.spyOn(fetch, "getJsonPromise").mockReturnValueOnce(
 				Promise.resolve(new PnPPark())
 			);
 
@@ -91,12 +91,12 @@ describe("PnPHttpClientService", () => {
 		});
 
 		describe("SubscribeToSpots", () => {
-			it("should get a spot list", (done) => {
+			it("should get a spot list", async () => {
 				// Arrange
 				const pnpSpot = clonePnPSpot(templateSpot);
 
 				const fetch = new FetchService(new FetchServiceDeps());
-				spyOn(fetch, "pollJson").and.returnValues(of([pnpSpot]));
+				vi.spyOn(fetch, "pollJson").mockReturnValueOnce(of([pnpSpot]));
 
 				const svc = new PnPApiService(fetch, settingsSvc);
 
@@ -104,7 +104,6 @@ describe("PnPHttpClientService", () => {
 				svc.subscribeToSpots().subscribe((result) => {
 					// Assert
 					expect(result).not.toBeNull();
-					done();
 				});
 			});
 
@@ -119,7 +118,7 @@ describe("PnPHttpClientService", () => {
 				const subject = new Subject<PnPSpot[]>();
 
 				const fetch = new FetchService(new FetchServiceDeps());
-				spyOn(fetch, "pollJson").and.returnValue(subject);
+				vi.spyOn(fetch, "pollJson").mockReturnValue(subject);
 
 				const svc = new PnPApiService(fetch, settingsSvc);
 				const result: Spot[] = [];
@@ -152,11 +151,10 @@ describe("PnPHttpClientService", () => {
 						timer: () => obsLoop,
 					};
 					const fetch = new FetchService(fetchDeps);
-					spyOn(fetchDeps, "fromFetch").and.returnValues(
-						of([spot]),
-						throwError(() => "Test Error!"),
-						of([spot])
-					);
+					vi.spyOn(fetchDeps, "fromFetch")
+						.mockReturnValueOnce(of([spot]))
+						.mockReturnValueOnce(throwError(() => "Test Error!"))
+						.mockReturnValueOnce(of([spot]));
 
 					const svc = new PnPApiService(fetch, settingsSvc);
 					const result: Spot[] = [];
@@ -174,7 +172,7 @@ describe("PnPHttpClientService", () => {
 					});
 
 					// Assert
-					expect(hadError).toBeFalse();
+					expect(hadError).toBe(false);
 					expect(result.length).toBe(2);
 				});
 			});
@@ -206,7 +204,7 @@ describe("PnPHttpClientService", () => {
 
 							const subject = new Subject<PnPSpot[]>();
 							const fetch = new FetchService(new FetchServiceDeps());
-							spyOn(fetch, "pollJson").and.returnValue(subject);
+							vi.spyOn(fetch, "pollJson").mockReturnValue(subject);
 
 							const svc = new PnPApiService(fetch, settingsSvc);
 							const result: Spot[] = [];

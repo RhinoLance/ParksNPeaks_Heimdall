@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ISpotSource } from "./ISpotSource";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { parseSpotMode } from "../models/SpotMode";
 import { CancellationToken } from "../models/CancellationToken";
 import { Spot } from "../models/Spot";
@@ -8,16 +8,16 @@ import { catchError, map, mergeMap, Observable, of } from "rxjs";
 import { FetchService } from "./FetchService";
 import { Callsign } from "../models/Callsign";
 import { ActivationAward } from "../models/ActivationAward";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 
 @Injectable({
 	providedIn: "root",
 })
 export class ZLotaApiService implements ISpotSource {
-	private _apiEnv = environment.spotSources.get(DataSource.ZLOTA);
-	//private _spotEndpoint = `${this._apiEnv.baseHref}api/spots/?zlota_only=true`;
+	private _apiEnv = environment.dataSources.get(DataSource.ZLOTA);
+
 	private _spotEndpoint = `${this._apiEnv.baseHref}api/spots/`;
-	private _siteEndpoint = `${this._apiEnv.baseHref}api/assets.json`;
+	private _siteEndpoint = `${this._apiEnv.baseHref}api/assets/`;
 
 	private _lastFetchedSpotTime: string = "1970-01-01T00:00:00.000Z";
 
@@ -29,10 +29,12 @@ export class ZLotaApiService implements ISpotSource {
 	): Observable<Spot> {
 		const siteFilterRegex = new RegExp(this._apiEnv.siteFilter);
 
+		const suffix = `?start_time=${this.getSpotTimeFilter(3)}`;
+
 		return this._fetchSvc
 			.pollJson<IZLotaSpot[]>(
 				this._apiEnv.pollIntervalMinutes,
-				this._spotEndpoint,
+				`${this._spotEndpoint}${suffix}}`,
 				{},
 				cancellationToken
 			)
@@ -116,6 +118,16 @@ export class ZLotaApiService implements ISpotSource {
 					return of([0, 0]);
 				})
 			);
+	}
+
+	private getSpotTimeFilter(hours: number = 2): string {
+		const date = new Date();
+		date.setUTCHours(date.getUTCHours() - hours);
+		const dateString = `${date.getUTCFullYear()}-${
+			date.getUTCMonth() + 1
+		}-${date.getUTCDate()}%20${date.getUTCHours()}:00:00`;
+		//return encodeURIComponent(dateString);
+		return dateString;
 	}
 
 	private extractCoords(data: IZLotaAsset): number[] {

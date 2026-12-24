@@ -1,14 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
-import { PnPUser } from "src/app/services/PnPApiService";
-import { SettingsService } from "src/app/services/SettingsService";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
+import { PnPUser } from "../../services/PnPApiService";
+import { SettingsService } from "../../services/SettingsService";
 
 @Component({
 	selector: "pph-settings",
 	templateUrl: "./settings.component.html",
 	styleUrls: ["./settings.component.scss"],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [CommonModule, FormsModule],
 })
 export class SettingsComponent {

@@ -1,16 +1,24 @@
-import { Component } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { HubUser } from "src/app/services/HeimdallSignalRService";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
-import { UserMapComponent } from "src/app/components/user-map/user-map.component";
+import {
+	Component,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
+} from "@angular/core";
+
+import { HubUser } from "../../services/HeimdallSignalRService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
+import { UserMapComponent } from "../../components/user-map/user-map.component";
 
 @Component({
 	selector: "pph-analytics",
-	imports: [CommonModule, UserMapComponent],
+	imports: [UserMapComponent],
 	templateUrl: "./analytics.component.html",
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	styleUrls: ["./analytics.component.scss"],
 })
 export class AnalyticsComponent {
+	private readonly _changeDetector = inject(ChangeDetectorRef);
+
 	public viewModel: ViewModel = {
 		userList: [],
 	};
@@ -24,12 +32,14 @@ export class AnalyticsComponent {
 	private listenForUserUpdates(): void {
 		this._realTimeUserSvc.connectionAdded.subscribe((user) => {
 			this.upsertUser(user);
+			this._changeDetector.markForCheck();
 		});
 
 		this._realTimeUserSvc.connectionRemoved.subscribe((user) => {
 			this.viewModel.userList = this.viewModel.userList.filter(
 				(v) => v.connectionId !== user.connectionId
 			);
+			this._changeDetector.markForCheck();
 		});
 
 		this._realTimeUserSvc.connectionStateChanged.subscribe(
@@ -46,6 +56,7 @@ export class AnalyticsComponent {
 
 		const users = await this._realTimeUserSvc.getConnectedUsers();
 		this.viewModel.userList = users;
+		this._changeDetector.markForCheck();
 	}
 
 	private upsertUser(user: HubUser): void {

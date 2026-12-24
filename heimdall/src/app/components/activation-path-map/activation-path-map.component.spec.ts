@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ActivationPathMapComponent } from "./activation-path-map.component";
-import { LatLng } from "src/app/models/LatLng";
+import { LatLng } from "../../models/LatLng";
 
 describe("ActivationPathMapComponent", () => {
 	let component: ActivationPathMapComponent;
@@ -15,6 +15,9 @@ describe("ActivationPathMapComponent", () => {
 		component = fixture.componentInstance;
 		component.latLngStart = new LatLng(0, 0);
 		component.latLngEnd = new LatLng(0, 0);
-		fixture.detectChanges();
+	});
+
+	it("should create", () => {
+		expect(component).toBeTruthy();
 	});
 });

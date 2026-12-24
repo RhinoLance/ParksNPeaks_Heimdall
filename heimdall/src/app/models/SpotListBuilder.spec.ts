@@ -30,7 +30,7 @@ describe("SpotListBuilder", () => {
 		const spotList = slb.buildFromPnPSpots(source);
 
 		// Assert
-		expect(spotList).toHaveSize(1);
+		expect(spotList).toHaveLength(1);
 	});
 
 	it("Orders DESC by default", async () => {

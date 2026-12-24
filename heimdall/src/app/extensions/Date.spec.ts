@@ -1,3 +1,5 @@
+import "./Date";
+
 describe("Date extensions", () => {
 	it("should addMinutes", () => {
 		// Arrange

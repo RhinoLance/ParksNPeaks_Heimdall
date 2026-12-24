@@ -6,13 +6,16 @@ import {
 	Input,
 	OnInit,
 	Output,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Spot } from "src/app/models/Spot";
-import { SpotMode, spotModeList } from "src/app/models/SpotMode";
+import { Spot } from "../../models/Spot";
+import { SpotMode, spotModeList } from "../../models/SpotMode";
 import { ModeBadgeComponent } from "../mode-badge/mode-badge.component";
 import { NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
-import { DataService } from "src/app/services/DataService";
+import { DataService } from "../../services/DataService";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { finalize } from "rxjs";
 
@@ -21,6 +24,7 @@ import { finalize } from "rxjs";
 	templateUrl: "./respot.component.html",
 	styleUrls: ["./respot.component.scss"],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -30,6 +34,8 @@ import { finalize } from "rxjs";
 	],
 })
 export class RespotComponent implements OnInit {
+	private readonly _changeDetector = inject(ChangeDetectorRef);
+
 	@Input() public spot!: Spot;
 
 	@Output() public respotSent = new EventEmitter<boolean>();
@@ -64,7 +70,12 @@ export class RespotComponent implements OnInit {
 
 		this._dataSvc
 			.submitSpot(this.spot)
-			.pipe(finalize(() => (this.viewState.isSending = false)))
+			.pipe(
+				finalize(() => {
+					this.viewState.isSending = false;
+					this._changeDetector.markForCheck();
+				})
+			)
 			.subscribe({
 				complete: () => {
 					this.respotSent.emit(true);
@@ -72,6 +83,7 @@ export class RespotComponent implements OnInit {
 				error: () => {
 					this.viewState.sendError = true;
 					this.respotSent.emit(false);
+					this._changeDetector.markForCheck();
 				},
 			});
 	}

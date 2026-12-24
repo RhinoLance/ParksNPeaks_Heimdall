@@ -1,24 +1,18 @@
-import {
-	ComponentFixture,
-	TestBed,
-	discardPeriodicTasks,
-	fakeAsync,
-	tick,
-} from "@angular/core/testing";
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ActivationComponent, ElapsedTimeState } from "./activation.component";
-import { Spot } from "src/app/models/Spot";
-import { Activation, ActivationVisibility } from "src/app/models/Activation";
+import { Spot } from "../../models/Spot";
+import { Activation, ActivationVisibility } from "../../models/Activation";
 import { TimeagoModule } from "ngx-timeago";
 import { importProvidersFrom } from "@angular/core";
-import { SpotMode } from "src/app/models/SpotMode";
+import { SpotMode } from "../../models/SpotMode";
 import { provideAnimations } from "@angular/platform-browser/animations";
 import { RespotComponent } from "../respot/respot.component";
 import { ReplaySubject } from "rxjs";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
 import { Router } from "@angular/router";
-import { DataService } from "src/app/services/DataService";
-import { Callsign } from "src/app/models/Callsign";
+import { DataService } from "../../services/DataService";
+import { Callsign } from "../../models/Callsign";
 
 describe("ActivationComponent", () => {
 	let component: ActivationComponent;
@@ -58,23 +52,23 @@ describe("ActivationComponent", () => {
 			component = fixture.componentInstance;
 		});
 
-		it("should route to settings", fakeAsync(() => {
+		it("should route to settings", () => {
 			// Arrange
 			const router = TestBed.inject(Router);
 			router.initialNavigation();
 
 			let result: RoutePath = RoutePath.Root;
-			spyOn(AppRouterMock, "navigate").and.callFake((route: RoutePath) => {
-				result = route;
-			});
+			vi.spyOn(AppRouterMock, "navigate").mockImplementation(
+				(route: RoutePath) => {
+					result = route;
+				}
+			);
 
 			// Act
 			component.openSettings();
-			tick();
-
 			// Assert
 			expect(result).toBe(RoutePath.Settings);
-		}));
+		});
 	});
 
 	describe("General", () => {
@@ -249,7 +243,8 @@ describe("ActivationComponent", () => {
 			];
 
 			states.forEach((state) => {
-				it("should set elapsedTime state", fakeAsync(() => {
+				it("should set elapsedTime state", () => {
+					vi.useFakeTimers();
 					// Arrange
 					const spot1 = new Spot();
 					spot1.time = new Date().subtractMinutes(state.timeDiff);
@@ -260,15 +255,15 @@ describe("ActivationComponent", () => {
 
 					// Act
 					component.ngOnInit();
-					tick(1000);
-					discardPeriodicTasks();
+					vi.advanceTimersByTime(1000);
 					fixture.detectChanges();
 
 					// Assert
 					expect<ElapsedTimeState>(component.viewState.elapsedTimeState).toBe(
 						state.expected
 					);
-				}));
+					vi.useRealTimers();
+				});
 			});
 		});
 
@@ -347,7 +342,7 @@ describe("ActivationComponent", () => {
 				component.hideRespot();
 
 				// Assert
-				expect(component.viewState.respotIsVisible).toBeFalse();
+				expect(component.viewState.respotIsVisible).toBe(false);
 			});
 		});
 
@@ -359,10 +354,12 @@ describe("ActivationComponent", () => {
 				activation = new Activation(new Spot());
 				component.activation = activation;
 
-				spyOn(navigator.clipboard, "writeText").and.callFake((text: string) => {
-					clipboardVal = text;
-					return Promise.resolve();
-				});
+				vi.spyOn(navigator.clipboard, "writeText").mockImplementation(
+					(text: string) => {
+						clipboardVal = text;
+						return Promise.resolve();
+					}
+				);
 			});
 
 			it("should write value", () => {
@@ -376,33 +373,35 @@ describe("ActivationComponent", () => {
 				expect(clipboardVal).toBe("test");
 			});
 
-			it("should concat values within 5 seconds", fakeAsync(() => {
+			it("should concat values within 5 seconds", () => {
+				vi.useFakeTimers();
 				// Arrange
 				component.viewState.respotIsVisible = true;
 
 				// Act
 				component.onClipboardCopy("test");
-				tick(1000);
+				vi.advanceTimersByTime(1000);
 				component.onClipboardCopy("two");
-				discardPeriodicTasks();
 
 				// Assert
 				expect(clipboardVal).toBe("test two");
-			}));
+				vi.useRealTimers();
+			});
 
-			it("should clear values after 5 seconds", fakeAsync(() => {
+			it("should clear values after 5 seconds", () => {
+				vi.useFakeTimers();
 				// Arrange
 				component.viewState.respotIsVisible = true;
 
 				// Act
 				component.onClipboardCopy("test");
-				tick(6000);
+				vi.advanceTimersByTime(6000);
 				component.onClipboardCopy("two");
-				discardPeriodicTasks();
 
 				// Assert
 				expect(clipboardVal).toBe("two");
-			}));
+				vi.useRealTimers();
+			});
 		});
 	});
 
@@ -471,7 +470,8 @@ describe("ActivationComponent", () => {
 			});
 		});
 
-		it("should set respotSuccess to undefined after 2 seconds", fakeAsync(() => {
+		it("should set respotSuccess to undefined after 2 seconds", () => {
+			vi.useFakeTimers();
 			// Arrange
 			component.viewState.respotSuccess = true;
 
@@ -480,15 +480,15 @@ describe("ActivationComponent", () => {
 			fixture.detectChanges();
 
 			// Assert
-			expect(component.viewState.respotSuccess).toBeTrue();
+			expect(component.viewState.respotSuccess).toBe(true);
 
 			// Act
-			tick(2500);
-			discardPeriodicTasks();
+			vi.advanceTimersByTime(2500);
 			fixture.detectChanges();
 
 			// Assert
 			expect(component.viewState.respotSuccess).toBeUndefined();
-		}));
+			vi.useRealTimers();
+		});
 	});
 });

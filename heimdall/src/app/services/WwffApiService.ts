@@ -5,19 +5,19 @@ import { Observable } from "rxjs";
 import { map, mergeMap } from "rxjs/operators";
 import { FetchService } from "./FetchService";
 
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { CancellationToken } from "../models/CancellationToken";
 import { parseSpotMode } from "../models/SpotMode";
 import { Callsign } from "../models/Callsign";
 import { ActivationAward } from "../models/ActivationAward";
 import { AwardScheme } from "../models/AwardScheme";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 
 @Injectable({
 	providedIn: "root",
 })
 export class WwffApiService implements ISpotSource {
-	private _apiEnv = environment.spotSources.get(DataSource.WWFF);
+	private _apiEnv = environment.dataSources.get(DataSource.WWFF);
 
 	private _lastFetchedSpotTime: number =
 		new Date("1970-01-01T00:00:00.000Z").getTime() / 1000;

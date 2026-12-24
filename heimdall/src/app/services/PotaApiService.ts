@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { FetchService } from "./FetchService";
 import { PotaPark } from "../models/PotaPark";
 import { ISpotSource } from "./ISpotSource";
@@ -10,14 +10,14 @@ import { parseSpotMode } from "../models/SpotMode";
 import { Callsign } from "../models/Callsign";
 import { ActivationAward } from "../models/ActivationAward";
 import { AwardScheme } from "../models/AwardScheme";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 import { ISiteInfo, ISiteInfoSource } from "./ISiteInfoSource";
 
 @Injectable({
 	providedIn: "root",
 })
 export class PotaApiService implements ISpotSource, ISiteInfoSource {
-	private _apiEnv = environment.spotSources.get(DataSource.POTA);
+	private _apiEnv = environment.dataSources.get(DataSource.POTA);
 
 	private _lastFetchedSpotTime: number =
 		new Date("1970-01-01T00:00:00.000Z").getTime() / 1000;

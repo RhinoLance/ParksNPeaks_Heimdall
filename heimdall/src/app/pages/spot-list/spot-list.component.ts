@@ -1,21 +1,28 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
-import { Activation, ActivationVisibility } from "src/app/models/Activation";
+import {
+	Component,
+	OnDestroy,
+	OnInit,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
+} from "@angular/core";
+import { Activation, ActivationVisibility } from "../../models/Activation";
 import { ActivationComponent } from "../../components/activation/activation.component";
-import { CommonModule } from "@angular/common";
-import { DataService } from "src/app/services/DataService";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
+
+import { DataService } from "../../services/DataService";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
 import { animate, style, transition, trigger } from "@angular/animations";
-import { SpotFilterService } from "src/app/services/SpotFilterService";
-import { frequencyBands } from "src/app/models/Band";
-import { SpotFilterComponent } from "src/app/components/spot-filter/spot-filter.component";
+import { SpotFilterService } from "../../services/SpotFilterService";
+import { frequencyBands } from "../../models/Band";
+import { SpotFilterComponent } from "../../components/spot-filter/spot-filter.component";
 import { buffer, debounceTime, map, ReplaySubject, takeUntil } from "rxjs";
-import { NotificationService } from "src/app/services/NotificationService";
+import { NotificationService } from "../../services/NotificationService";
 
 @Component({
 	selector: "pph-spot-list",
 	templateUrl: "./spot-list.component.html",
 	styleUrls: ["./spot-list.component.scss"],
-	imports: [CommonModule, ActivationComponent, SpotFilterComponent],
+	imports: [ActivationComponent, SpotFilterComponent],
 	animations: [
 		trigger("hideActivationAnimation", [
 			transition(":leave", [
@@ -24,10 +31,12 @@ import { NotificationService } from "src/app/services/NotificationService";
 			]),
 		]),
 	],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 })
 export class SpotListComponent implements OnInit, OnDestroy {
 	private _componentDestroyed = new ReplaySubject<void>();
+	private readonly _changeDetector = inject(ChangeDetectorRef);
 
 	//Define local enum ref for template use.
 	public __activationVisibilty = ActivationVisibility;
@@ -140,6 +149,7 @@ export class SpotListComponent implements OnInit, OnDestroy {
 			});
 		}
 
+		this._changeDetector.markForCheck();
 		return hasNewSpots;
 	}
 

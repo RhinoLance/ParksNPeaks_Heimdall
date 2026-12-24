@@ -5,9 +5,12 @@ import {
 	OnInit,
 	Output,
 	EventEmitter,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
 } from "@angular/core";
-import { Activation, ActivationVisibility } from "src/app/models/Activation";
-import { Spot } from "src/app/models/Spot";
+import { Activation, ActivationVisibility } from "../../models/Activation";
+import { Spot } from "../../models/Spot";
 import { SpotHistoryCardComponent } from "../spot-history-card/spot-history-card.component";
 import { ModeBadgeComponent } from "../mode-badge/mode-badge.component";
 import { CommonModule } from "@angular/common";
@@ -22,20 +25,20 @@ import {
 	trigger,
 	useAnimation,
 } from "@angular/animations";
-import { CopyToClipboardDirective } from "src/app/directives/copy-to-clipboard.directive";
+import { CopyToClipboardDirective } from "../../directives/copy-to-clipboard.directive";
 import { RespotComponent } from "../respot/respot.component";
 import { NgbDropdownModule } from "@ng-bootstrap/ng-bootstrap";
-import { DataService } from "src/app/services/DataService";
-import { PnPApiService } from "src/app/services/PnPApiService";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
+import { DataService } from "../../services/DataService";
+import { PnPApiService } from "../../services/PnPApiService";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
 import { backOutLeft } from "ng-animate";
-import { tada } from "src/app/utilities/animations";
-import { LatLng } from "src/app/models/LatLng";
+import { tada } from "../../utilities/animations";
+import { LatLng } from "../../models/LatLng";
 import { ActivationPathMapComponent } from "../activation-path-map/activation-path-map.component";
-import { CallsignDetails } from "src/app/models/CallsignDetails";
+import { CallsignDetails } from "../../models/CallsignDetails";
 import { CallsignNameComponent } from "../callsign-name/callsign-name.component";
-import { awardSchemeToName } from "src/app/models/AwardScheme";
-import { ActivationAward } from "src/app/models/ActivationAward";
+import { awardSchemeToName } from "../../models/AwardScheme";
+import { ActivationAward } from "../../models/ActivationAward";
 
 @Component({
 	selector: "pph-activation",
@@ -65,6 +68,7 @@ import { ActivationAward } from "src/app/models/ActivationAward";
 			),
 		]),
 	],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 })
 export class ActivationComponent implements OnInit {
@@ -96,6 +100,7 @@ export class ActivationComponent implements OnInit {
 
 	private _clipcoardVal: string = "";
 	private _clipboardTimeout: Subscription | undefined;
+	private readonly _changeDetector = inject(ChangeDetectorRef);
 
 	public constructor(
 		private _dataSvc: DataService,
@@ -130,6 +135,7 @@ export class ActivationComponent implements OnInit {
 				this.viewState.hasUpdates = true;
 				timer(1000).subscribe(() => {
 					this.viewState.hasUpdates = false;
+					this._changeDetector.markForCheck();
 				});
 
 				this.viewState.mapEnd =
@@ -144,11 +150,14 @@ export class ActivationComponent implements OnInit {
 						name: awardSchemeToName(aa.award),
 					});
 				});
+
+				this._changeDetector.markForCheck();
 			});
 		}
 
 		timer(0, 1000 * 60).subscribe((_) => {
 			this.setTimeElapsedState();
+			this._changeDetector.markForCheck();
 		});
 
 		this.setMapStart();
@@ -162,6 +171,7 @@ export class ActivationComponent implements OnInit {
 				position.coords.latitude,
 				position.coords.longitude
 			);
+			this._changeDetector.markForCheck();
 		});
 	}
 
@@ -197,6 +207,7 @@ export class ActivationComponent implements OnInit {
 		if (success) {
 			timer(2000).subscribe(() => {
 				this.viewState.respotSuccess = undefined;
+				this._changeDetector.markForCheck();
 			});
 		}
 	}
@@ -209,6 +220,7 @@ export class ActivationComponent implements OnInit {
 		this._clipboardTimeout?.unsubscribe();
 		this._clipboardTimeout = timer(5000).subscribe(() => {
 			this._clipcoardVal = "";
+			this._changeDetector.markForCheck();
 		});
 
 		this._clipcoardVal =

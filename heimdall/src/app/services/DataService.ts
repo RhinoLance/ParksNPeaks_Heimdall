@@ -9,11 +9,11 @@ import { Site } from "../models/Site";
 import { PotaApiService } from "./PotaApiService";
 import { CallsignDetails } from "../models/CallsignDetails";
 import { WwffApiService } from "./WwffApiService";
-import { environment } from "src/environments/environment";
+import { environment } from "../../environments/environment";
 import { SotaApiService } from "./SotaApiService";
 import { ISpotSource, PostResponse } from "./ISpotSource";
 import { ZLotaApiService } from "./ZLotaApiService";
-import { DataSource } from "src/environments/IEnvironment";
+import { DataSource } from "../../environments/IEnvironment";
 import { FetchService } from "./FetchService";
 
 @Injectable({
@@ -66,13 +66,10 @@ export class DataService {
 	}
 
 	public getUserDetails(callsign: string): Observable<CallsignDetails> {
-		const pnpApiSvc = this._dataServiceList.get(
-			DataSource.PNP
+		const pnpApiSvc = this._dataServiceList.getOrInsert(
+			DataSource.PNP,
+			new PnPApiService(this._fetchSvc, this._settingsSvc)
 		) as unknown as PnPApiService;
-
-		if (!pnpApiSvc) {
-			return of(new CallsignDetails("Unknown", "Unknown", "", new Date()));
-		}
 
 		return pnpApiSvc.getCallsignDetails(callsign);
 	}
@@ -90,40 +87,42 @@ export class DataService {
 	}
 
 	private initSpotListener(): void {
-		if (environment.spotSources.has(DataSource.WWFF))
+		if (environment.spotSources.includes(DataSource.WWFF))
 			this._dataServiceList.set(
 				DataSource.WWFF,
 				new WwffApiService(this._fetchSvc)
 			);
 
-		if (environment.spotSources.has(DataSource.SOTA))
+		if (environment.spotSources.includes(DataSource.SOTA))
 			this._dataServiceList.set(
 				DataSource.SOTA,
 				new SotaApiService(this._fetchSvc)
 			);
 
-		if (environment.spotSources.has(DataSource.POTA))
+		if (environment.spotSources.includes(DataSource.POTA))
 			this._dataServiceList.set(
 				DataSource.POTA,
 				new PotaApiService(this._fetchSvc)
 			);
 
-		if (environment.spotSources.has(DataSource.ZLOTA))
+		if (environment.spotSources.includes(DataSource.ZLOTA))
 			this._dataServiceList.set(
-				DataSource.WWFF,
+				DataSource.ZLOTA,
 				new ZLotaApiService(this._fetchSvc)
 			);
 
-		if (environment.spotSources.has(DataSource.PNP))
+		if (environment.spotSources.includes(DataSource.PNP))
 			this._dataServiceList.set(
 				DataSource.PNP,
 				new PnPApiService(this._fetchSvc, this._settingsSvc)
 			);
 
 		merge(
-			...Array.from(this._dataServiceList.values()).map((svc) =>
-				svc.subscribeToSpots()
-			)
+			...Array.from(this._dataServiceList)
+				// need to do a check as other parts of the code could have
+				// inserted additional data services.
+				.filter(([source, _]) => environment.spotSources.includes(source))
+				.map(([_, svc]) => svc.subscribeToSpots())
 		)
 			.pipe(
 				filter((spot) => {

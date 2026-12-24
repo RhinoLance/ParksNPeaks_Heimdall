@@ -1,19 +1,21 @@
-import { NgFor } from "@angular/common";
 import {
 	AfterViewInit,
 	Component,
 	ElementRef,
 	Input,
 	ViewChild,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
 } from "@angular/core";
 import { FeatureCollection, Point, Position } from "geojson";
 import { GeoJSONSource, LngLatBounds } from "maplibre-gl";
 import { Subject, debounceTime, merge, timer } from "rxjs";
-import { MapLibreBuilder } from "src/app/models/MapLibreBuilder";
+import { MapLibreBuilder } from "../../models/MapLibreBuilder";
 
-import { HubUser } from "src/app/services/HeimdallSignalRService";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
-import { objectToGeoJSONPointFeature } from "src/app/utilities/geoUtilities";
+import { HubUser } from "../../services/HeimdallSignalRService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
+import { objectToGeoJSONPointFeature } from "../../utilities/geoUtilities";
 
 @Component({
 	selector: "pph-user-map",
@@ -22,7 +24,8 @@ import { objectToGeoJSONPointFeature } from "src/app/utilities/geoUtilities";
 		"./user-map.component.scss",
 		//"../../../../node_modules/maplibre-gl/dist/maplibre-gl.css",
 	],
-	imports: [NgFor],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [],
 })
 export class UserMapComponent implements AfterViewInit {
 	@ViewChild("map") public mapEl!: ElementRef<HTMLElement>;
@@ -31,6 +34,7 @@ export class UserMapComponent implements AfterViewInit {
 
 	private _map!: maplibregl.Map;
 	private _userSource!: GeoJSONSource;
+	private readonly _changeDetector = inject(ChangeDetectorRef);
 	public usersSansLocation: HubUser[] = [];
 	public usersWithLocation: HubUser[] = [];
 	private _usersUpdated = new Subject<void>();
@@ -56,6 +60,7 @@ export class UserMapComponent implements AfterViewInit {
 		this.usersWithLocation = this.users.filter((v) => v.location.lat !== 0);
 		this.usersSansLocation = this.users.filter((v) => v.location.lat === 0);
 		this._usersUpdated.next();
+		this._changeDetector.markForCheck();
 	}
 
 	private initMap() {

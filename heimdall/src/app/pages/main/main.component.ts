@@ -1,19 +1,26 @@
-import { CUSTOM_ELEMENTS_SCHEMA, Component, Inject } from "@angular/core";
+import {
+	CUSTOM_ELEMENTS_SCHEMA,
+	Component,
+	Inject,
+	ChangeDetectionStrategy,
+	ChangeDetectorRef,
+	inject,
+} from "@angular/core";
 import { RouterOutlet } from "@angular/router";
 import packageJson from "../../../../package.json";
-import { AppRouter, RoutePath } from "src/app/services/AppRountingService";
+import { AppRouter, RoutePath } from "../../services/AppRountingService";
 import {
 	NgbDropdownModule,
 	NgbTooltipModule,
 } from "@ng-bootstrap/ng-bootstrap";
-import { ConnectionStatusComponent } from "src/app/components/connection-status/connection-status.component";
+import { ConnectionStatusComponent } from "../../components/connection-status/connection-status.component";
 
 import { NAVIGATOR } from "@ng-web-apis/common";
-import { SettingsService } from "src/app/services/SettingsService";
-import { RealTimeUserService } from "src/app/services/RealTimeUserService";
-import { randomisePoint } from "src/app/utilities/geoUtilities";
-import { SpotFilterService } from "src/app/services/SpotFilterService";
-import { NotificationManagerComponent } from "src/app/components/notification-manager/notification-manager.component";
+import { SettingsService } from "../../services/SettingsService";
+import { RealTimeUserService } from "../../services/RealTimeUserService";
+import { randomisePoint } from "../../utilities/geoUtilities";
+import { SpotFilterService } from "../../services/SpotFilterService";
+import { NotificationManagerComponent } from "../../components/notification-manager/notification-manager.component";
 
 @Component({
 	selector: "pph-root",
@@ -28,9 +35,12 @@ import { NotificationManagerComponent } from "src/app/components/notification-ma
 	],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 })
 export class MainComponent {
+	private readonly _changeDetector = inject(ChangeDetectorRef);
+
 	public viewModel: ViewModel = {
 		version: packageJson.version,
 		buildVersion: packageJson.buildVersion,
@@ -79,6 +89,7 @@ export class MainComponent {
 
 		this._spotFilterSvc.filterUpdated.subscribe((_) => {
 			setFilterStatus();
+			this._changeDetector.markForCheck();
 		});
 	}
 

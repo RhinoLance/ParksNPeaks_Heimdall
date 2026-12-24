@@ -3,7 +3,8 @@
 	rel="stylesheet"
 />
 
-<div class="container" *ngIf="spotList.length > 0">
+@if (spotList.length > 0) {
+<div class="container">
 	<ul
 		class="timeline"
 		[ngClass]="viewState.bodyDisplay"
@@ -17,13 +18,13 @@
 			</div>
 			<div class="timeline-body"><h6>&nbsp;</h6></div>
 		</li>
-		<li *ngFor="let spot of spotList; index as cI">
+		@for (spot of spotList; track spot; let cI = $index) {
+		<li>
 			<div class="timeline-time">
 				<!--
-				<span class="date text-muted">today</span>
-				<span class="time text-muted">{{spot.shortTime}}</span>
-				-->
-			</div>
+						<span class="date text-muted">today</span>
+						<span class="time text-muted">{{spot.shortTime}}</span>
+						--></div>
 			<div class="timeline-icon"></div>
 			<div class="timeline-body">
 				<div class="timeline-content">
@@ -32,11 +33,13 @@
 							<span class="float-right text-muted"
 								>{{ spot.time | timeago : liveTimeAgo }}&nbsp;</span
 							>
-							<span *ngIf="spot.type === 1">
+							@if (spot.type === 1) {
+							<span>
 								{{ spot.frequency.toFixed(3) }}
 								<pph-mode-badge [mode]="spot.mode"></pph-mode-badge>
 								&nbsp;
 							</span>
+							}
 							<span style="font-weight: normal">{{ spot.comment }}</span>
 							[<span>de&nbsp;</span><span class="h6">{{ spot.spotter }}</span
 							>]
@@ -45,5 +48,7 @@
 				</div>
 			</div>
 		</li>
+		}
 	</ul>
 </div>
+}

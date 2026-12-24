@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { RespotComponent } from "./respot.component";
-import { PnPApiService } from "src/app/services/PnPApiService";
-import { Spot } from "src/app/models/Spot";
+import { PnPApiService } from "../../services/PnPApiService";
+import { Spot } from "../../models/Spot";
 import { Observable, of, throwError } from "rxjs";
-import { DataService } from "src/app/services/DataService";
+import { DataService } from "../../services/DataService";
 
 describe("RespotComponent", () => {
 	let component: RespotComponent;
@@ -82,7 +82,7 @@ describe("RespotComponent", () => {
 		it("should not send if already sending", () => {
 			// Arrange
 			component.viewState.isSending = true;
-			spyOn(MockDataService, "submitSpot");
+			vi.spyOn(MockDataService, "submitSpot").mockReturnValue(undefined);
 
 			// Act
 			component.sendReSpot();
@@ -94,7 +94,7 @@ describe("RespotComponent", () => {
 		it("should send if not sending", () => {
 			// Arrange
 			component.viewState.isSending = false;
-			spyOn(MockDataService, "submitSpot").and.returnValue(of(true));
+			vi.spyOn(MockDataService, "submitSpot").mockReturnValue(of(true));
 
 			// Act
 			component.sendReSpot();
@@ -106,7 +106,7 @@ describe("RespotComponent", () => {
 		it("should set isSending to false when done", () => {
 			// Arrange
 			component.viewState.isSending = false;
-			spyOn(MockDataService, "submitSpot").and.returnValue(of(true));
+			vi.spyOn(MockDataService, "submitSpot").mockReturnValue(of(true));
 
 			// Act
 			component.sendReSpot();
@@ -118,7 +118,7 @@ describe("RespotComponent", () => {
 		it("when an error, it should set viewState.sendError", () => {
 			// Arrange
 			component.viewState.sendError = false;
-			spyOn(MockDataService, "submitSpot").and.returnValue(
+			vi.spyOn(MockDataService, "submitSpot").mockReturnValue(
 				throwError(() => false)
 			);
 
